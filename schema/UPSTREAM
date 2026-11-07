@@ -1,30 +1,36 @@
 # Pinned upstream sources for schemas, errors, and RSA keys.
 #
-# The API schema base is mtcute's published layer 229 JSON. mtcute has not
-# published a layer 230 schema yet, so api-schema.json was rebased onto the
-# mtcute 229 JSON (which also restored messageActionChatJoinedViaCommunity,
-# a mid-layer 229 addition the previous pin predates) and then surgically
-# patched from tdesktop's api.tl (layer 230): constructor IDs, arguments,
-# predicates, and vector modifiers were derived from the TL text, while
-# existing comments, int53 annotations, union comments, throws, and
-# availability from the mtcute pin were preserved entry-by-entry. The
-# MTProto schema, error list, and RSA keys are unchanged upstream and
-# remain pinned to mtcute.
+# The API schema base is mtcute's published layer 232 JSON, which restores
+# everything layers 231-232 added over the previous layer 229-based pin
+# (comments, int53 annotations, throws, and availability included). mtcute
+# has not published a layer 233 schema yet, so api-schema.json is their
+# layer 232 JSON surgically patched from tdesktop's api.tl (layer 233):
+# constructor IDs, arguments, predicates, and vector modifiers were derived
+# from the TL text, while existing comments, int53 annotations, union
+# comments, throws, and availability from the mtcute pin were preserved
+# entry-by-entry. The MTProto schema, error list, and RSA keys are unchanged
+# upstream (verified byte-identical at mtcute master as of the pins below)
+# and remain pinned to mtcute.
 #
-# Verification: the layer 230 TL was cross-checked entry-for-entry against
-# tdlib's independent layer 230 scheme (identical IDs and definitions for
-# all shared entries), the mtcute base was field-by-field cross-checked
-# against the final layer 229 TL (11d18d82), and the patched JSON was
-# field-by-field cross-checked against the layer 230 TL. CRC32 was
-# recomputed over every canonical definition for information: entries
-# whose IDs do not recompute carry historically-minted IDs (Telegram keeps
-# IDs across wire-compatible edits, e.g. username gained flags without a
-# new ID), which is why cross-referencing two independent official
-# schemes is used as ground truth instead.
+# Verification: the final JSON was cross-checked entry-for-entry against
+# tdesktop's layer 233 TL (zero mismatches; the only divergences are the
+# JSON's six mtcute-only entries -- inputPeerPhotoFileLocationLegacy,
+# inputStickerSetThumbLegacy, and four mtcute.* synthetics -- and
+# tdesktop's four boolTrue/boolFalse/true/null primitives, which live in
+# the MTProto schema here). tdlib's independent scheme was cross-checked
+# as the second official source: master still publishes layer 232, and
+# every shared entry matches except exactly the three entries layer 233
+# changed (user, channel, channels.toggleForum) plus the 27 additions,
+# confirming both the base alignment and the patch. CRC32 was recomputed
+# over every canonical definition for information only: Telegram keeps
+# constructor IDs across wire-compatible edits (user and channel gained
+# flags in layer 233 without new IDs; channels.toggleForum did get a new
+# ID for its argument change), so cross-referencing two official schemes
+# is the ground truth instead.
 tdesktop_repository=https://github.com/telegramdesktop/tdesktop
-tdesktop_commit=d36272b193057a114ef3a9fe7f15a8f8b587c489
+tdesktop_commit=a6df181ac41763a9ff9edae264dad407fb1c35ec
 tdesktop_schema_source=Telegram/SourceFiles/mtproto/scheme/api.tl
-tdesktop_derivation=schema/_old229.tl + schema/_new230.tl diff applied to the mtcute 229 JSON
+tdesktop_derivation=schema/_old232.tl + schema/_new233.tl diff applied to the mtcute 232 JSON
 tdesktop_cross_check=https://raw.githubusercontent.com/tdlib/td/master/td/generate/scheme/telegram_api.tl
 
 mtp_repository=https://github.com/mtcute/mtcute
@@ -34,11 +40,15 @@ mtp_schema_source=packages/core/src/tl/mtp-schema.json
 raw_errors_source=packages/core/src/tl/raw-errors.json
 rsa_keys_source=packages/core/scripts/tl/data/rsa-keys.txt
 
+# API schema base for this pin (comments, int53, throws, availability).
+api_schema_base=https://github.com/mtcute/mtcute/blob/35cf4629867cf1c225976366d122fb03f08044e9/packages/core/src/tl/api-schema.json
+api_schema_base_layer=232
+
 # Generated-code provenance (embedded in tl/ headers).
-commit=d36272b193057a114ef3a9fe7f15a8f8b587c489
-api_layer=230
-api_constructors=1704
-api_methods=851
-api_unions=646
+commit=a6df181ac41763a9ff9edae264dad407fb1c35ec
+api_layer=233
+api_constructors=1739
+api_methods=868
+api_unions=659
 api_union_comments=591
 mtp_constructors=45

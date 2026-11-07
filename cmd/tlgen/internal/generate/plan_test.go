@@ -49,14 +49,14 @@ func TestBuildPinnedPlan(t *testing.T) {
 	if entries != len(api.Entries)+len(mtp.Entries) {
 		t.Fatalf("planned entries = %d, want %d", entries, len(api.Entries)+len(mtp.Entries))
 	}
-	if entries != 2600 {
-		t.Fatalf("planned entries = %d, want pinned inventory 2600", entries)
+	if entries != 2652 {
+		t.Fatalf("planned entries = %d, want pinned inventory 2652", entries)
 	}
 	if unions != len(api.Unions)+len(mtp.Unions) {
 		t.Fatalf("planned unions = %d, want %d", unions, len(api.Unions)+len(mtp.Unions))
 	}
-	if unions != 672 || len(mtp.Unions) != 26 {
-		t.Fatalf("planned unions = %d (%d MTProto), want 672 (26 MTProto)", unions, len(mtp.Unions))
+	if unions != 685 || len(mtp.Unions) != 26 {
+		t.Fatalf("planned unions = %d (%d MTProto), want 685 (26 MTProto)", unions, len(mtp.Unions))
 	}
 	for _, path := range []string{
 		"tl/api.go",

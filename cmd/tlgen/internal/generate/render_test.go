@@ -59,18 +59,18 @@ func TestRenderPinnedSchemas(t *testing.T) {
 			}
 		}
 	}
-	if typeCount != 3272 {
-		t.Fatalf("generated types = %d, want 3272", typeCount)
+	if typeCount != 3337 {
+		t.Fatalf("generated types = %d, want 3337", typeCount)
 	}
-	if constCount != 2601 {
-		t.Fatalf("generated constants = %d, want 2601", constCount)
+	if constCount != 2653 {
+		t.Fatalf("generated constants = %d, want 2653", constCount)
 	}
-	if functionCount != 20625 {
-		t.Fatalf("generated functions = %d, want 20625", functionCount)
+	if functionCount != 21037 {
+		t.Fatalf("generated functions = %d, want 21037", functionCount)
 	}
 
 	assertOutputContains(t, outputs, "tl/api.go", []string{
-		"const Layer = 230",
+		"const Layer = 233",
 		"func decodeObject(input *decoder) (Object, error)",
 	})
 	assertOutputContains(t, outputs, "tl/api_core_u.go", []string{
