@@ -17,7 +17,7 @@ func TestPinnedUpstreamMetadataAndInventory(t *testing.T) {
 	if err != nil {
 		t.Fatalf("readUpstream: %v", err)
 	}
-	if metadata.commit != "a6df181ac41763a9ff9edae264dad407fb1c35ec" {
+	if metadata.commit != "cfcbbde709c87f4043b2cd12c4a758b592bb801e" {
 		t.Fatalf("commit = %q", metadata.commit)
 	}
 	api, err := schema.LoadAPI(filepath.Join(root, "schema", "api-schema.json"))

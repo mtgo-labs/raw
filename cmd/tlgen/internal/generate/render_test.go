@@ -9,7 +9,7 @@ import (
 	"testing"
 )
 
-const pinnedCommit = "d36272b193057a114ef3a9fe7f15a8f8b587c489"
+const pinnedCommit = "cfcbbde709c87f4043b2cd12c4a758b592bb801e"
 
 func TestRenderPinnedSchemas(t *testing.T) {
 	t.Parallel()
@@ -59,18 +59,18 @@ func TestRenderPinnedSchemas(t *testing.T) {
 			}
 		}
 	}
-	if typeCount != 3337 {
-		t.Fatalf("generated types = %d, want 3337", typeCount)
+	if typeCount != 3373 {
+		t.Fatalf("generated types = %d, want 3373", typeCount)
 	}
-	if constCount != 2653 {
-		t.Fatalf("generated constants = %d, want 2653", constCount)
+	if constCount != 2682 {
+		t.Fatalf("generated constants = %d, want 2682", constCount)
 	}
-	if functionCount != 21037 {
-		t.Fatalf("generated functions = %d, want 21037", functionCount)
+	if functionCount != 21265 {
+		t.Fatalf("generated functions = %d, want 21265", functionCount)
 	}
 
 	assertOutputContains(t, outputs, "tl/api.go", []string{
-		"const Layer = 233",
+		"const Layer = 234",
 		"func decodeObject(input *decoder) (Object, error)",
 	})
 	assertOutputContains(t, outputs, "tl/api_core_u.go", []string{

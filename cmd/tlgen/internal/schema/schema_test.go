@@ -14,20 +14,20 @@ func TestLoadPinnedAPI(t *testing.T) {
 	if err != nil {
 		t.Fatalf("LoadAPI: %v", err)
 	}
-	if loaded.Layer != 233 {
-		t.Fatalf("layer = %d, want 233", loaded.Layer)
+	if loaded.Layer != 234 {
+		t.Fatalf("layer = %d, want 234", loaded.Layer)
 	}
-	if len(loaded.Entries) != 2607 {
-		t.Fatalf("entries = %d, want 2607", len(loaded.Entries))
+	if len(loaded.Entries) != 2636 {
+		t.Fatalf("entries = %d, want 2636", len(loaded.Entries))
 	}
-	if len(loaded.Classes) != 1739 {
-		t.Fatalf("classes = %d, want 1739", len(loaded.Classes))
+	if len(loaded.Classes) != 1757 {
+		t.Fatalf("classes = %d, want 1757", len(loaded.Classes))
 	}
-	if len(loaded.Methods) != 868 {
-		t.Fatalf("methods = %d, want 868", len(loaded.Methods))
+	if len(loaded.Methods) != 879 {
+		t.Fatalf("methods = %d, want 879", len(loaded.Methods))
 	}
-	if len(loaded.Unions) != 659 {
-		t.Fatalf("unions = %d, want 659", len(loaded.Unions))
+	if len(loaded.Unions) != 666 {
+		t.Fatalf("unions = %d, want 666", len(loaded.Unions))
 	}
 
 	user := loaded.Unions["User"]
